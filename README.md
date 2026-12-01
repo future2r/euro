@@ -47,8 +47,7 @@ dotnet publish src\EuroCoins -c Release -p:Platform=x64   -o artifacts\EuroCoins
 dotnet publish src\EuroCoins -c Release -p:Platform=ARM64 -o artifacts\EuroCoins-win-arm64
 ```
 
-The platform selects the runtime (`win-x64` or `win-arm64`); don't pass `-r`, it would not match the
-committed `packages.lock.json` files.
+The platform selects the runtime (`win-x64` or `win-arm64`).
 
 Each folder is self-contained (.NET and the Windows App SDK included, ReadyToRun): copy it anywhere
 and start `EuroCoins.exe`. No installation needed.
