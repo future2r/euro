@@ -1,34 +1,53 @@
-# CLAUDE.md
+# EuroCoins
 
-Guidance for working in this repository. Features, data locations and commands are in
-[README.md](README.md) — don't duplicate them here.
+WinUI 3 / .NET 10 Windows app for collecting euro coins. Features, data locations and the catalog
+update: `README.md` — don't duplicate them here.
 
-## What this is
+## Build
 
-EuroCoins, a WinUI 3 / .NET 10 Windows app for collecting euro coins. Everything must be typical for
-Windows, .NET and WinUI — look and feel (Windows 11 inbox apps such as Notepad and Photos), project
-structure, naming, idioms. Targets: Windows 11 on x64 and ARM64 (touch-capable devices like Surface).
+- .NET SDK from `global.json` (pinned feature band, patches roll forward); tests run on
+  Microsoft.Testing.Platform with `MSTest.Sdk`.
+- `dotnet build EuroCoins.slnx -p:Platform=x64`: the app needs a platform (x64 or ARM64). Every
+  warning fails the build (`TreatWarningsAsErrors`): compiler, analyzers (`latest-recommended`) and
+  the code style and formatting rules from `.editorconfig` (`EnforceCodeStyleInBuild`).
+  `EuroCoins.Core` requires XML docs on all public API.
+- `dotnet format EuroCoins.slnx --verify-no-changes --exclude-diagnostics IDE0051 IDE0052 IDE0060`:
+  the style rules that only `dotnet format` checks (e.g. IDE0003 `this.`, IDE0049 `int` instead of
+  `Int32`); CI runs it too. Fix with the same command without `--verify-no-changes`. Never run
+  `dotnet format` without the excluded diagnostics: it cannot see the XAML event handlers and deletes
+  them as unused.
+- `dotnet test --project tests\EuroCoins.Tests`: all tests.
+- `dotnet run --project src\EuroCoins -p:Platform=x64`: starts the app.
+- `dotnet publish src\EuroCoins -c Release -p:Platform=x64` (or ARM64): portable app; never pass
+  `-r`, the platform selects the runtime and `-r` breaks the lock files.
+- `Directory.Build.props` and `.editorconfig` have the same layout in all C# projects under
+  `D:\private\csharp`; keep it that way (project-specific values: "Product" section and
+  "Project-specific exceptions"). Package versions live only in `Directory.Packages.props` (central
+  package management) and stay on the latest stable release; check with
+  `dotnet package list --outdated`. `packages.lock.json` is committed; CI restores in locked mode.
+  Dependabot proposes NuGet, SDK and GitHub Actions updates monthly.
+- IDE files (`.vs`, `.vscode`, `*.code-workspace`, `.idea`) are not committed.
 
-## Commands
+## Rules
 
-- Build: `dotnet build EuroCoins.slnx -p:Platform=x64` (the app needs a platform: x64 or ARM64)
-- Test: `dotnet test --project tests\EuroCoins.Tests` (Microsoft.Testing.Platform, see `global.json`)
-- Run: `dotnet run --project src\EuroCoins -p:Platform=x64`
-
-## Build constraints
-
-- Package versions live only in `Directory.Packages.props` (central package management); keep them
-  on the latest stable release.
-- Shared settings in `Directory.Build.props`: nullable, `TreatWarningsAsErrors`, analyzers
-  `latest-recommended`, code style enforced in build. `EuroCoins.Core` requires XML docs on all
-  public API.
+- Never start the application without asking first: it opens a window on the user's PC.
+- Build both the solution and the tests and run the `dotnet format` check before every commit;
+  commit only if all pass. Then review the diff for leftovers (debug output, commented-out code,
+  missing tests).
+- Comments, docs and identifiers in English; UI in German and English.
+- Code style: `var` wherever the type stays the same, file-scoped namespaces, `this.` only where
+  needed, camelCase fields without prefix, PascalCase constants and static readonly fields
+  (`.editorconfig` enforces it).
 - The app is unpackaged and self-contained (`WindowsPackageType=None`,
   `WindowsAppSDKSelfContained`). APIs that need package identity (`ApplicationData`,
   `Windows.Globalization.ApplicationLanguages`) are not available — use the Windows App SDK
   equivalents or files under `%LOCALAPPDATA%\EuroCoins`.
 
-## Conventions
+## Project specifics
 
+- Everything must be typical for Windows, .NET and WinUI — look and feel (Windows 11 inbox apps such
+  as Notepad and Photos), project structure, naming, idioms. Targets: Windows 11 on x64 and ARM64
+  (touch-capable devices like Surface).
 - MVVM with CommunityToolkit.Mvvm (partial `[ObservableProperty]` properties, `[RelayCommand]`);
   services via Microsoft.Extensions.DependencyInjection (composed in `App.xaml.cs`).
 - Domain logic goes into `EuroCoins.Core` (no UI types) and gets MSTest tests. View models adapt it;
@@ -48,4 +67,3 @@ structure, naming, idioms. Targets: Windows 11 on x64 and ARM64 (touch-capable d
   be reused for another coin — see `CommemorativeIdAssigner` and `retiredIds` in `catalog.json`. The
   ECB reuses image file names, so never identify a commemorative by its image name alone.
 - Parsing of the ECB pages is tested with HTML snippets in `CatalogToolTests` (no network in tests).
-- Comments, docs and identifiers in English; UI in German and English.

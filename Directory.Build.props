@@ -1,18 +1,31 @@
 <Project>
 
-    <!-- Shared settings for all projects in the solution. -->
+    <!--
+        Shared by all C# projects under D:\private\csharp; keep the layout identical, only the
+        "Product" section differs. Package versions live in Directory.Packages.props.
+    -->
+
+    <!-- Compiler and analyzers: every warning, including code style (.editorconfig), fails the build. -->
     <PropertyGroup>
-        <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <AnalysisLevel>latest-recommended</AnalysisLevel>
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-        <Deterministic>true</Deterministic>
-        <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
+        <!-- Needed for IDE0005 (unnecessary usings) in the build; missing docs (CS1591) are configured in .editorconfig. -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
 
-    <!-- Product information; the release workflow sets the version from the Git tag (v1.2.3 → 1.2.3). -->
+    <!-- Reproducible restores: packages.lock.json is committed; CI fails if it is out of date. -->
+    <PropertyGroup>
+        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+        <RestoreLockedMode>true</RestoreLockedMode>
+    </PropertyGroup>
+
+    <!-- Product; the release workflow sets the version from the Git tag (v1.2.3 → 1.2.3). -->
     <PropertyGroup>
         <Version>0.1.0</Version>
         <Product>EuroCoins</Product>
@@ -20,6 +33,7 @@
         <Authors>Frank Ulbricht</Authors>
         <Copyright>© 2026 Frank Ulbricht</Copyright>
         <NeutralLanguage>en-US</NeutralLanguage>
+        <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
     </PropertyGroup>
 
 </Project>

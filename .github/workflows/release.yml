@@ -12,8 +12,8 @@ jobs:
   release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
@@ -26,7 +26,7 @@ jobs:
           $version = '${{ github.ref_name }}'.TrimStart('v')
           foreach ($target in @(@{ Rid = 'win-x64'; Platform = 'x64' }, @{ Rid = 'win-arm64'; Platform = 'ARM64' })) {
             $folder = "artifacts/EuroCoins-$version-$($target.Rid)"
-            dotnet publish src/EuroCoins -c Release -r $target.Rid -p:Platform=$($target.Platform) -p:Version=$version -o $folder
+            dotnet publish src/EuroCoins -c Release -p:Platform=$($target.Platform) -p:Version=$version -o $folder
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             Compress-Archive -Path "$folder/*" -DestinationPath "$folder.zip"
           }

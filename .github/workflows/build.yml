@@ -2,31 +2,48 @@ name: Build
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  test:
-    name: Test (${{ matrix.os }})
+  build:
+    name: Build and test (${{ matrix.platform }})
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, windows-11-arm]
+        include:
+          - os: windows-latest
+            platform: x64
+          - os: windows-11-arm
+            platform: ARM64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v5
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+
+      # Compiles all projects; code style and formatting (.editorconfig) are part of the build.
+      - name: Build
+        run: dotnet build EuroCoins.slnx -p:Platform=${{ matrix.platform }}
+
+      # Some style rules (e.g. IDE0003, IDE0049) run only in dotnet format, not in the build. Rules about
+      # unused members and parameters are excluded: dotnet format does not see the XAML event handlers.
+      - name: Check code style
+        if: matrix.platform == 'x64'
+        run: dotnet format EuroCoins.slnx --verify-no-changes --exclude-diagnostics IDE0051 IDE0052 IDE0060
+
       - name: Test
         run: dotnet test --project tests/EuroCoins.Tests
 
   publish:
     name: Publish (${{ matrix.rid }})
-    needs: test
+    needs: build
     strategy:
       matrix:
         include:
@@ -36,13 +53,19 @@ jobs:
             platform: ARM64
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v5
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+
       - name: Publish
-        run: dotnet publish src/EuroCoins -c Release -r ${{ matrix.rid }} -p:Platform=${{ matrix.platform }} -o artifacts/EuroCoins-${{ matrix.rid }}
-      - uses: actions/upload-artifact@v5
+        run: dotnet publish src/EuroCoins -c Release -p:Platform=${{ matrix.platform }} -o artifacts/EuroCoins-${{ matrix.rid }}
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
         with:
           name: EuroCoins-${{ matrix.rid }}
           path: artifacts/EuroCoins-${{ matrix.rid }}

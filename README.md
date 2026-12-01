@@ -43,9 +43,12 @@ On an ARM64 device use `-p:Platform=ARM64`.
 ## Portable app
 
 ```powershell
-dotnet publish src\EuroCoins -c Release -r win-x64   -p:Platform=x64   -o artifacts\EuroCoins-win-x64
-dotnet publish src\EuroCoins -c Release -r win-arm64 -p:Platform=ARM64 -o artifacts\EuroCoins-win-arm64
+dotnet publish src\EuroCoins -c Release -p:Platform=x64   -o artifacts\EuroCoins-win-x64
+dotnet publish src\EuroCoins -c Release -p:Platform=ARM64 -o artifacts\EuroCoins-win-arm64
 ```
+
+The platform selects the runtime (`win-x64` or `win-arm64`); don't pass `-r`, it would not match the
+committed `packages.lock.json` files.
 
 Each folder is self-contained (.NET and the Windows App SDK included, ReadyToRun): copy it anywhere
 and start `EuroCoins.exe`. No installation needed.
@@ -96,16 +99,8 @@ EuroCoins.slnx
 ├─ src/EuroCoins/              WinUI 3 app (views, view models, services, resources)
 ├─ src/EuroCoins.Core/         Catalog, collection, filtering, statistics, settings — no UI, tested
 ├─ tests/EuroCoins.Tests/      MSTest tests for EuroCoins.Core and the catalog tool
-├─ tools/EuroCoins.CatalogTool Catalog update from the ECB web site
-└─ EuroCoins.code-workspace    VS Code workspace (tasks, launch configurations, extensions)
+└─ tools/EuroCoins.CatalogTool Catalog update from the ECB web site
 ```
-
-## Visual Studio Code
-
-Open `EuroCoins.code-workspace` and install the recommended extensions (C# Dev Kit). Launch
-configurations: **EuroCoins (x64)**, **EuroCoins (ARM64, e.g. Surface)**, **Catalog tool: update from
-ECB** and **Attach to running EuroCoins**. Tasks (`Ctrl+Shift+B` builds, *Run Test Task* tests) cover
-building, testing, publishing the portable app, updating the catalog and checking for package updates.
 
 ## License
 

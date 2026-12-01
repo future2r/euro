@@ -22,8 +22,14 @@ internal sealed class CatalogUpdater(EcbClient client, string catalogFolder)
 
     private static readonly Dictionary<int, string> DenominationPages = new()
     {
-        [1] = "1cent", [2] = "2cents", [5] = "5cents", [10] = "10cents",
-        [20] = "20cents", [50] = "50cents", [100] = "1euro", [200] = "2euro",
+        [1] = "1cent",
+        [2] = "2cents",
+        [5] = "5cents",
+        [10] = "10cents",
+        [20] = "20cents",
+        [50] = "50cents",
+        [100] = "1euro",
+        [200] = "2euro",
     };
 
     internal static readonly LocalizedText CommemorativeSeries = new("2-€-Gedenkmünze", "€2 commemorative coin");

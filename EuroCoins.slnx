@@ -18,7 +18,6 @@
         <File Path="Directory.Packages.props" />
         <File Path="global.json" />
         <File Path="README.md" />
-        <File Path="EuroCoins.code-workspace" />
     </Folder>
     <Configurations>
         <Platform Name="x64" />
