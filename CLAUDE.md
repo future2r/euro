@@ -18,13 +18,13 @@ update: `README.md` — don't duplicate them here.
   them as unused.
 - `dotnet test --project tests\EuroCoins.Tests`: all tests.
 - `dotnet run --project src\EuroCoins -p:Platform=x64`: starts the app.
-- `dotnet publish src\EuroCoins -c Release -p:Platform=x64` (or ARM64): portable app; never pass
-  `-r`, the platform selects the runtime and `-r` breaks the lock files.
+- `dotnet publish src\EuroCoins -c Release -p:Platform=x64` (or ARM64): portable app; the
+  platform selects the runtime (`win-x64` or `win-arm64`).
 - `Directory.Build.props` and `.editorconfig` have the same layout in all C# projects under
   `D:\private\csharp`; keep it that way (project-specific values: "Product" section and
   "Project-specific exceptions"). Package versions live only in `Directory.Packages.props` (central
   package management) and stay on the latest stable release; check with
-  `dotnet package list --outdated`. `packages.lock.json` is committed; CI restores in locked mode.
+  `dotnet package list --outdated`. No NuGet lock files (like the Java projects).
   Dependabot proposes NuGet, SDK and GitHub Actions updates monthly.
 - IDE files (`.vs`, `.vscode`, `*.code-workspace`, `.idea`) are not committed.
 

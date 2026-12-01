@@ -16,13 +16,9 @@
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
 
-    <!-- Reproducible restores: packages.lock.json is committed; CI fails if it is out of date. -->
-    <PropertyGroup>
-        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    </PropertyGroup>
+    <!-- CI builds (GitHub Actions): normalized source paths in PDBs. -->
     <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
         <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
-        <RestoreLockedMode>true</RestoreLockedMode>
     </PropertyGroup>
 
     <!-- Product; the release workflow sets the version from the Git tag (v1.2.3 → 1.2.3). -->
