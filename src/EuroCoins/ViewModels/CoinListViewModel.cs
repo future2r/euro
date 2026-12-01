@@ -37,19 +37,24 @@ public sealed partial class CoinListViewModel : ObservableObject, ICoinItemHost,
         this.settings = settings;
 
         var culture = localizer.Culture;
-        CountryOptions = [.. catalog.Countries
+        // Concrete arrays instead of collection expressions: CsWinRT has no defined type for
+        // collection expressions that target IReadOnlyList<T> (CsWinRT1032).
+        CountryOptions = catalog.Countries
             .OrderBy(c => c.Name.Get(culture), StringComparer.Create(culture, true))
             .Select(c => new FilterOptionViewModel(
                 c.Code,
                 c.Name.Get(culture),
                 catalog.Coins.Count(coin => coin.CountryCode == c.Code).ToString(CultureInfo.CurrentCulture),
                 images.Flag(c.Code),
-                Refresh))];
-        DenominationOptions = [.. DenominationFormatter.All.Reverse()
-            .Select(d => new FilterOptionViewModel(d.ToString(CultureInfo.InvariantCulture), DenominationFormatter.ShortLabel(d, culture), string.Empty, null, Refresh))];
-        YearOptions = [.. catalog.Coins.Select(c => c.Year).Distinct().OrderDescending()
-            .Select(y => new FilterOptionViewModel(y.ToString(CultureInfo.InvariantCulture), y.ToString(CultureInfo.InvariantCulture), string.Empty, null, Refresh))];
-        allOptions = [.. CountryOptions, .. DenominationOptions, .. YearOptions];
+                Refresh))
+            .ToArray();
+        DenominationOptions = DenominationFormatter.All.Reverse()
+            .Select(d => new FilterOptionViewModel(d.ToString(CultureInfo.InvariantCulture), DenominationFormatter.ShortLabel(d, culture), string.Empty, null, Refresh))
+            .ToArray();
+        YearOptions = catalog.Coins.Select(c => c.Year).Distinct().OrderDescending()
+            .Select(y => new FilterOptionViewModel(y.ToString(CultureInfo.InvariantCulture), y.ToString(CultureInfo.InvariantCulture), string.Empty, null, Refresh))
+            .ToArray();
+        allOptions = (FilterOptionViewModel[])[.. CountryOptions, .. DenominationOptions, .. YearOptions];
 
         TileZoom = settings.Current.TileZoom;
         collection.EntryChanged += OnEntryChanged;
@@ -365,7 +370,7 @@ public sealed partial class CoinListViewModel : ObservableObject, ICoinItemHost,
                 group.Title,
                 group.CountryCode is { } code ? images.Flag(code) : null,
                 CoinCount(group.Coins.Count),
-                [.. group.Coins.Select(GetItem)]));
+                group.Coins.Select(GetItem).ToArray()));
         }
 
         IsEmpty = coins.Count == 0;
