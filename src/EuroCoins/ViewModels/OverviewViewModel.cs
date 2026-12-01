@@ -143,7 +143,7 @@ public sealed partial class OverviewViewModel : ObservableObject, IDisposable
         {
             var code = entry.Country.Code;
             Countries.Add(new CountryProgressViewModel(entry.Country.Name.Get(culture), images.Flag(code), entry.Progress,
-                () => navigation.NavigateToCoins(new CoinListRequest(CoinListKind.All, Countries: [code]))));
+                () => navigation.NavigateToCoins(new CoinListRequest(CoinListKind.All, Countries: (string[])[code]))));
         }
 
         Recent.Clear();
