@@ -7,23 +7,6 @@ Bank. Mark the coins you own, keep count and notes, and see your progress by cou
 Built with **WinUI 3** (Windows App SDK) and **.NET 10** in the style of the Windows 11 inbox apps
 (Notepad, Photos, Clock): Mica, navigation pane, search in the title bar, settings page.
 
-## Features
-
-- **Overview** (start page): overall progress, progress by country, recently added coins.
-- **Coin lists**: all coins, circulation coins, €2 commemoratives — as a grid or a list (*View* menu,
-  `Ctrl+Shift+1`/`2`), grouped by country, year or face value.
-- **Filters**: country (multiple), ownership, face value, year.
-- **Search** in the title bar (`Ctrl+F`) with suggestions; `Enter` shows all results.
-- **Quick marking**: tap the badge on a coin, use the context menu, or press `Space`.
-  The quantity decides ownership (owned from 1); the date a coin was added is kept.
-- **Details pane** with image credit and source, quantity and personal note; collapsible, shown as
-  an overlay in narrow windows (e.g. a Surface in portrait mode).
-- **Tile zoom** with pinch, `Ctrl` + mouse wheel, `Ctrl+Plus`/`Minus` or the *View* menu (remembered per
-  device).
-- **Settings**: theme (light, dark, system), language (German, English, Windows setting),
-  collection location — choose a OneDrive folder to share the collection between devices.
-- Single instance; the window position and size are remembered.
-
 ## Requirements
 
 - Windows 11 on x64 or ARM64.
@@ -47,10 +30,8 @@ dotnet publish src\EuroCoins -c Release -p:Platform=x64   -o artifacts\EuroCoins
 dotnet publish src\EuroCoins -c Release -p:Platform=ARM64 -o artifacts\EuroCoins-win-arm64
 ```
 
-The platform selects the runtime (`win-x64` or `win-arm64`).
-
 Each folder is self-contained (.NET and the Windows App SDK included, ReadyToRun): copy it anywhere
-and start `EuroCoins.exe`. No installation needed.
+and start `EuroCoins.exe`.
 
 Releases: pushing a tag `v1.2.3` builds both folders on GitHub Actions and attaches them as ZIP files
 to a GitHub release; the version comes from the tag.
@@ -90,16 +71,6 @@ dotnet run --project tools\EuroCoins.CatalogTool -- update
 - If a download fails, the catalog is left unchanged; run the update again.
 
 Review the summary of new and removed coins, then build and commit.
-
-## Project structure
-
-```
-EuroCoins.slnx
-├─ src/EuroCoins/              WinUI 3 app (views, view models, services, resources)
-├─ src/EuroCoins.Core/         Catalog, collection, filtering, statistics, settings — no UI, tested
-├─ tests/EuroCoins.Tests/      MSTest tests for EuroCoins.Core and the catalog tool
-└─ tools/EuroCoins.CatalogTool Catalog update from the ECB web site
-```
 
 ## License
 
