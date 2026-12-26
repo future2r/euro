@@ -1,11 +1,9 @@
 # EuroCoins
 
-A Windows app for collecting **euro coins**. It contains all euro circulation coins of every
-issuing country and all €2 commemorative coins, each with an image from the European Central
-Bank. Mark the coins you own, keep count and notes, and see your progress by country.
+A Windows app for collecting **euro coins**: all circulation coins of every issuing country and all €2 commemorative
+coins, with images from the European Central Bank.
 
-Built with **WinUI 3** (Windows App SDK) and **.NET 10** in the style of the Windows 11 inbox apps
-(Notepad, Photos, Clock): Mica, navigation pane, search in the title bar, settings page.
+Built with **WinUI 3** (Windows App SDK) and **.NET 10**.
 
 ## Requirements
 
@@ -36,39 +34,17 @@ and start `EuroCoins.exe`.
 Releases: pushing a tag `v1.2.3` builds both folders on GitHub Actions and attaches them as ZIP files
 to a GitHub release; the version comes from the tag.
 
-## Data
-
-| What | Where |
-|---|---|
-| Collection | `%LOCALAPPDATA%\EuroCoins\collection.json` (location changeable in the settings) |
-| Settings (per device) | `%LOCALAPPDATA%\EuroCoins\settings.json` |
-| Error log | `%LOCALAPPDATA%\EuroCoins\Logs\EuroCoins.log` (rotating, warnings and errors) |
-
-The collection file is written atomically after every change. When another device changes it (for
-example through OneDrive), the app reloads it; if both changed, the file saved last wins.
-
 ## Catalog
 
-The catalog (`src/EuroCoins/Assets/Catalog`: `catalog.json`, images, flags) ships with the app and is
-updated with new app versions. The catalog tool rebuilds it from the ECB's
+The catalog tool rebuilds `src/EuroCoins/Assets/Catalog` from the ECB's
 [directory of euro coins](https://www.ecb.europa.eu/euro/coins/):
 
 ```powershell
 dotnet run --project tools\EuroCoins.CatalogTool -- update
 ```
 
-- **Circulation coins**: the series per country are curated in
-  `tools/EuroCoins.CatalogTool/CirculationSeries.cs` (add a series when a country issues a new design);
-  the images come from the ECB pages of each face value.
-- **€2 commemoratives**: read completely from the ECB year pages (from 2004 up to next year; years
-  without a page yet are skipped), German and English texts.
-- **Images** are downloaded only when new or changed and normalized to JPEG with at most 540 pixels per
-  side; unused images are removed. Missing flags are taken from flagcdn.com.
-- **Stable IDs**: collections reference coins by ID, so known coins keep their ID and an ID is never
-  given to another coin. Commemoratives (e.g. `LU-CC-2022-01`: country, year, number) are recognized by
-  country, year and title (the ECB reuses image file names for different coins), each with its own
-  image file. IDs of removed coins are kept in `retiredIds` in the catalog.
-- If a download fails, the catalog is left unchanged; run the update again.
+The €2 commemoratives are read from the ECB year pages; the series of circulation coins are curated in
+`tools/EuroCoins.CatalogTool/CirculationSeries.cs`. If a download fails, the catalog is left unchanged.
 
 Review the summary of new and removed coins, then build and commit.
 

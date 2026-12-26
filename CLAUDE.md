@@ -1,7 +1,6 @@
 # EuroCoins
 
-WinUI 3 / .NET 10 Windows app for collecting euro coins. Data locations and the catalog
-update: `README.md` — don't duplicate them here.
+WinUI 3 / .NET 10 Windows app for collecting euro coins. Catalog update: `README.md`.
 
 ## Build
 
@@ -33,6 +32,7 @@ update: `README.md` — don't duplicate them here.
   commit only if all pass. Then review the diff for leftovers (debug output, commented-out code,
   missing tests).
 - Comments, docs and identifiers in English; UI in German and English.
+- Documentation describes the current state briefly: no history, no user manual, nothing the code already says.
 - Code style: `var` wherever the type stays the same, file-scoped namespaces, `this.` only where
   needed, camelCase fields without prefix, PascalCase constants and static readonly fields
   (`.editorconfig` enforces it).
@@ -57,6 +57,8 @@ update: `README.md` — don't duplicate them here.
   instead of passing a nullable object.
 - Use Fluent theme resources (`ThemeResource …Brush`, built-in text styles) instead of hard-coded
   colors; the accent color follows Windows.
+- Collection, settings (per device) and logs live in `%LOCALAPPDATA%\EuroCoins`; the user can move the collection. The
+  collection is written atomically after every change and reloaded when another device changes it; if both changed, the last save wins.
 - The quantity is authoritative: a coin is owned when its quantity is at least 1; the "added" date
   is set when the quantity goes from 0 to 1 and cleared at 0.
 - The catalog is rebuilt from the ECB web site with `tools/EuroCoins.CatalogTool` (`update`); there is
