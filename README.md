@@ -10,7 +10,7 @@ Built with **WinUI 3** (Windows App SDK) and **.NET 10**.
 ## Requirements
 
 - Windows 11 on x64 or ARM64.
-- To build: [.NET SDK 10](https://dotnet.microsoft.com/download) (see `global.json`). No workloads
+- To build: [.NET SDK 11](https://dotnet.microsoft.com/download) (see `global.json`). No workloads
   or Visual Studio required; Visual Studio 2026 with the WinUI workload works too.
 
 ## Build, run and test
