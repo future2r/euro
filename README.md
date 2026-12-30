@@ -3,6 +3,8 @@
 A Windows app for collecting **euro coins**: all circulation coins of every issuing country and all €2 commemorative
 coins, with images from the European Central Bank.
 
+![EuroCoins: the €2 commemorative coins of a sample collection, owned coins ticked, with the details of the selected coin on the right](docs/screenshot.png)
+
 Built with **WinUI 3** (Windows App SDK) and **.NET 10**.
 
 ## Requirements
